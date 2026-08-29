@@ -1,5 +1,6 @@
 import Section from '../layout/Section';
 import Image from '../ui/Image';
+import { motion } from 'framer-motion';
 import member01 from '../../assets/10_testimonial_member_01.png';
 import member02 from '../../assets/11_testimonial_member_02.png';
 
@@ -49,28 +50,39 @@ function Testimonial() {
 					const isImageLeft = index === 0;
 
 					return (
-						<article
+						<motion.article
 							key={item.name}
-							className='overflow-hidden bg-background'>
+							className='overflow-hidden bg-background'
+							initial={{ y: 12, opacity: 0 }}
+							whileInView={{ y: 0, opacity: 1 }}
+							viewport={{ once: true, amount: 0.2 }}
+							whileHover={{ scale: 1.01 }}
+							transition={{
+								duration: 0.6,
+								delay: index * 0.08,
+								scale: { duration: 0.15 },
+							}}>
 							<div className='flex h-full flex-col p-5 sm:p-6 lg:p-8'>
 								<div className='flex h-155 flex-col gap-6 md:flex-row md:items-stretch'>
-									<div
+									<motion.div
 										className={[
 											'overflow-hidden bg-surface',
 											isImageLeft ? 'order-1 md:w-[45%]' : 'order-2 md:w-[45%]',
-										].join(' ')}>
+										].join(' ')}
+										whileHover={{ scale: 1.05 }}
+										transition={{ scale: { duration: 0.2 } }}>
 										<Image
 											src={item.image}
 											alt={item.name}
 											className='h-full w-full object-cover'
 										/>
-									</div>
+									</motion.div>
 
 									<div
 										className={[
 											'flex flex-1 flex-col justify-evenly items-start gap-2',
 											isImageLeft ? 'order-2' : 'order-1',
-										]}>
+										].join(' ')}>
 										<div className='mb-5'>
 											<span className='inline-block h-5 w-5 rounded-xs bg-accent' />
 										</div>
@@ -103,7 +115,7 @@ function Testimonial() {
 									</div>
 								</div>
 							</div>
-						</article>
+						</motion.article>
 					);
 				})}
 			</div>

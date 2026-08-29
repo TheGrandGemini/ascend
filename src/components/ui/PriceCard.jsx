@@ -1,4 +1,14 @@
 import Button from './Button';
+import { motion } from 'framer-motion';
+
+const listVariant = {
+	hidden: {},
+	visible: { transition: { staggerChildren: 0.12 } },
+};
+const itemVariant = {
+	hidden: { x: -10, opacity: 0 },
+	visible: { x: 0, opacity: 1, transition: { duration: 0.45 } },
+};
 
 function PriceCard({
 	price,
@@ -36,18 +46,24 @@ function PriceCard({
 			</div>
 
 			<div className='mt-8 border-t border-border pt-6'>
-				<ul className='space-y-4'>
+				<motion.ul
+					className='space-y-4'
+					variants={listVariant}
+					initial='hidden'
+					whileInView='visible'
+					viewport={{ once: true, amount: 0.2 }}>
 					{features.map((feature) => (
-						<li
+						<motion.li
 							key={feature}
+							variants={itemVariant}
 							className='flex items-center gap-4 text-body-s text-muted'>
 							<span className='inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] bg-accent text-[12px] font-bold leading-none text-background'>
 								✓
 							</span>
 							<span>{feature}</span>
-						</li>
+						</motion.li>
 					))}
-				</ul>
+				</motion.ul>
 			</div>
 
 			<div className='mt-8'>

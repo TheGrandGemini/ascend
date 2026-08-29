@@ -1,6 +1,6 @@
 import Button from '../ui/Button';
+import { motion } from 'motion/react';
 import Video from '../ui/Video';
-
 import heroPoster from '../../assets/02_gym_interior_01.png';
 import heroVideo from '../../assets/01_hero_video.mp4';
 
@@ -33,11 +33,15 @@ function Hero() {
 					</p>
 
 					{/* Heading */}
-					<h1 className='w-full text-left text-[clamp(3.4rem,7vw,10rem)] font-black leading-none tracking-tight text-primary'>
+					<motion.h1
+						className='w-full text-left text-[clamp(3.4rem,7vw,10rem)] font-black leading-none tracking-tight text-primary'
+						initial={{ y: 12, opacity: 0 }}
+						animate={{ y: 0, opacity: 1 }}
+						transition={{ duration: 0.8, ease: 'ease-out' }}>
 						<span className='block'>Where Elite</span>
 						<span className='block'>Performance</span>
 						<span className='block'>Begins</span>
-					</h1>
+					</motion.h1>
 
 					{/* Description */}
 					<div className='mt-8 w-full max-w-140 self-start'>

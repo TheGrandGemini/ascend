@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
 const stats = [
 	{
@@ -31,20 +31,21 @@ const stats = [
 	},
 ];
 
-function CountUp({ target, suffix, format }) {
+function CountUp({ target, suffix, format, start = true }) {
 	const [value, setValue] = useState(0);
 
 	useEffect(() => {
 		if (target === null) return undefined;
+		if (!start) return undefined;
 
 		let frameId = null;
-		let start = null;
+		let startTs = null;
 		const duration = 2000;
 
 		const updateValue = (timestamp) => {
-			if (start === null) start = timestamp;
+			if (startTs === null) startTs = timestamp;
 
-			const progress = Math.min((timestamp - start) / duration, 1);
+			const progress = Math.min((timestamp - startTs) / duration, 1);
 			const eased = 1 - (1 - progress) ** 3;
 			setValue(target * eased);
 
@@ -58,7 +59,7 @@ function CountUp({ target, suffix, format }) {
 		return () => {
 			if (frameId) cancelAnimationFrame(frameId);
 		};
-	}, [target]);
+	}, [target, start]);
 
 	if (format === 'decimal') {
 		return (
@@ -85,8 +86,33 @@ function CountUp({ target, suffix, format }) {
 }
 
 function TrustBar() {
+	const containerRef = useRef(null);
+	const [inView, setInView] = useState(false);
+
+	useEffect(() => {
+		const el = containerRef.current;
+		if (!el) return;
+
+		const obs = new IntersectionObserver(
+			(entries) => {
+				const entry = entries[0];
+				if (entry.isIntersecting) {
+					setInView(true);
+					obs.disconnect();
+				}
+			},
+			{ threshold: 0.25 },
+		);
+
+		obs.observe(el);
+
+		return () => obs.disconnect();
+	}, []);
+
 	return (
-		<section className=' bg-surface h-fit'>
+		<section
+			className=' bg-surface h-fit'
+			ref={containerRef}>
 			<div className='mx-auto grid w-full items-center justify-items-center grid-cols-2 xl:grid-cols-4'>
 				{stats.map((stat, index) => (
 					<div
@@ -107,6 +133,7 @@ function TrustBar() {
 									target={stat.target}
 									suffix={stat.suffix}
 									format={stat.format}
+									start={inView}
 								/>
 							</div>
 						)}

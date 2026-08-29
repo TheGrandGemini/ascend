@@ -162,6 +162,7 @@
 @layer base {
 	body {
 		color: var(--color-primary);
+		scroll-behavior: smooth;
 	}
 	li {
 		font-size: 12px;

@@ -28,7 +28,7 @@ function Image({
 				objectFitMap[objectFit] || 'object-cover',
 				radiusMap[radius] || radiusMap.default,
 				className,
-			].join(' ')}
+			]}
 			{...props}
 		/>
 	);

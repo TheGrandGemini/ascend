@@ -104,7 +104,7 @@ function Footer() {
 
 				<div className='mt-8 border-t border-border pt-6 flex flex-col md:flex-row items-center justify-between gap-4'>
 					<p className='text-body-s text-white/60'>
-						© 2025 ASCEND Performance Club B.V. All rights reserved.
+						© 2026 ASCEND Performance Club B.V. All rights reserved.
 					</p>
 
 					<div className='flex gap-6 text-body-s text-white/60'>

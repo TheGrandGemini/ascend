@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+
 const baseClasses = [
 	'inline-flex items-center justify-center gap-2 rounded-[8px] px-6 font-medium transition-all duration-250 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
 	'text-[16px] leading-[1.5] font-medium',
@@ -22,21 +24,23 @@ function Button({
 	className = '',
 	variant = 'primary',
 	size = 'md',
-	as = 'button',
 	type = 'button',
 	...props
 }) {
-	const Component = as;
+	const MotionButton = motion.button;
 
 	return (
-		<Component
-			type={as === 'button' ? type : undefined}
+		<MotionButton
+			type={type}
 			className={[baseClasses, variants[variant], sizes[size], className].join(
 				' ',
 			)}
+			whileHover={{ translateY: -2, scale: 1.02 }}
+			whileTap={{ scale: 0.98 }}
+			transition={{ type: 'spring', stiffness: 400, damping: 28 }}
 			{...props}>
 			{children}
-		</Component>
+		</MotionButton>
 	);
 }
 
