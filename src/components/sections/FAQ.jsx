@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import Section from '../layout/Section';
-import Container from '../ui/Container';
+
 import Button from '../ui/Button';
 
 const faqs = [
@@ -80,43 +80,41 @@ function FAQ() {
 
 	return (
 		<Section className='bg-surface'>
-			<Container>
-				<div className='grid grid-cols-1 lg:grid-cols-2 gap-12 items-start'>
-					<div className='max-w-xs'>
-						<p className='text-overline tracking-[0.18em] text-accent'>FAQ</p>
+			<div className='grid grid-cols-1 lg:grid-cols-2 gap-12 items-start'>
+				<div className='max-w-xs'>
+					<p className='text-overline tracking-[0.18em] text-accent'>FAQ</p>
 
-						<h2 className='mt-3 text-[clamp(2.1rem,4vw,4rem)] font-bold leading-[0.95] tracking-[-0.06em] text-white'>
-							Common
-							<br />
-							questions.
-						</h2>
+					<h2 className='mt-3 text-[clamp(2.1rem,4vw,4rem)] font-bold leading-[0.95] tracking-[-0.06em] text-white'>
+						Common
+						<br />
+						questions.
+					</h2>
 
-						<p className='mt-6 text-body-s text-white/70'>
-							Can't find what you're looking for?
-							<br />
-							Reach us directly.
-						</p>
+					<p className='mt-6 text-body-s text-white/70'>
+						Can't find what you're looking for?
+						<br />
+						Reach us directly.
+					</p>
 
-						<Button
-							variant='secondary'
-							className='mt-6'>
-							CONTACT US
-						</Button>
-					</div>
-
-					<div className='space-y-0'>
-						{faqs.map((faq, i) => (
-							<AccordionItem
-								key={faq.question}
-								id={i}
-								faq={faq}
-								isOpen={openIndex === i}
-								onToggle={() => toggleIndex(i)}
-							/>
-						))}
-					</div>
+					<Button
+						variant='secondary'
+						className='mt-6'>
+						CONTACT US
+					</Button>
 				</div>
-			</Container>
+
+				<div className='space-y-0'>
+					{faqs.map((faq, i) => (
+						<AccordionItem
+							key={faq.question}
+							id={i}
+							faq={faq}
+							isOpen={openIndex === i}
+							onToggle={() => toggleIndex(i)}
+						/>
+					))}
+				</div>
+			</div>
 		</Section>
 	);
 }
