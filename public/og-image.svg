@@ -1,0 +1,28 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="110" y1="40" x2="1090" y2="590" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B0D0F"/>
+      <stop offset="0.5" stop-color="#12161B"/>
+      <stop offset="1" stop-color="#171B20"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="178" y1="146" x2="1015" y2="453" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F7F2"/>
+      <stop offset="0.35" stop-color="#D6C5A7"/>
+      <stop offset="0.7" stop-color="#B9A37A"/>
+      <stop offset="1" stop-color="#8A6A3B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="70" y="70" width="1060" height="490" rx="28" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.12)"/>
+
+  <circle cx="980" cy="154" r="132" fill="rgba(182,163,119,0.12)"/>
+  <circle cx="924" cy="182" r="86" fill="rgba(255,255,255,0.04)"/>
+
+  <path d="M168 408L344 208H460L284 408H168ZM356 408L532 208H648L472 408H356ZM544 408L720 208H836L660 408H544ZM732 408L908 208H1024L848 408H732Z" fill="url(#accent)" fill-opacity="0.92"/>
+
+  <text x="96" y="200" fill="#F5F5F1" font-size="27" font-weight="700" letter-spacing="7" font-family="Arial, Helvetica, sans-serif">PREMIUM PERFORMANCE CLUB</text>
+  <text x="96" y="334" fill="#F5F5F1" font-size="110" font-weight="900" letter-spacing="-2" font-family="Arial, Helvetica, sans-serif">ASCEND</text>
+  <text x="98" y="398" fill="#D8D0C2" font-size="38" font-weight="600" font-family="Arial, Helvetica, sans-serif">Elite coaching • Strength • Recovery</text>
+  <text x="98" y="470" fill="#A7A39A" font-size="24" font-family="Arial, Helvetica, sans-serif">Amsterdam, Netherlands</text>
+</svg>
